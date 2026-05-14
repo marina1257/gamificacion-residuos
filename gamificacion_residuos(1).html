@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Gamificación Gestión Integral Residuos Sólidos – IAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #07111f;
+  --bg2:       #0d1f36;
+  --surface:   #112240;
+  --surface2:  #1b3460;
+  --border:    #1e4080;
+  --text:      #e8f0fe;
+  --muted:     #8baed4;
+  --dim:       #4d7aaa;
+
+  --blanco:    #f0f4ff;
+  --blanco-dk: #1a2240;
+  --verde:     #22c55e;
+  --verde-dk:  #052e16;
+  --negro:     #64748b;
+  --negro-dk:  #0f172a;
+  --rojo:      #ef4444;
+  --rojo-dk:   #1f0505;
+  --amber:     #f59e0b;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 40px;
+}
+
+/* ============================================================
+   CABECERA INSTITUCIONAL
+============================================================ */
+.inst-header {
+  width: 100%;
+  background: linear-gradient(135deg, #071525 0%, #0d2040 60%, #071525 100%);
+  border-bottom: 2px solid #1e4080;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.inst-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(34,197,94,.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 50%, rgba(59,130,246,.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.inst-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  gap: 12px;
+  border-bottom: 1px solid rgba(30,64,128,.6);
+}
+
+.inst-logos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.inst-logo-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.norm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-end;
+}
+
+.norm-pill {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pill-res2184 { background: #052e16; color: #4ade80; border: 1px solid #166534; }
+.pill-dec351  { background: #0c1f5c; color: #93c5fd; border: 1px solid #1d4ed8; }
+.pill-res591  { background: #3b0764; color: #d8b4fe; border: 1px solid #7c3aed; }
+
+.inst-title-area {
+  padding: 14px 20px 16px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.main-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(14px, 3.2vw, 22px);
+  color: #fff;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 20px rgba(59,130,246,.4);
+}
+
+.main-title span { color: #4ade80; }
+
+.title-sub {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.title-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #22c55e, #3b82f6);
+  border-radius: 2px;
+  margin: 8px auto 0;
+}
+
+/* ============================================================
+   APP CONTAINER
+============================================================ */
+#app {
+  width: 100%;
+  max-width: 840px;
+  padding: 16px 14px;
+}
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ============================================================
+   PANTALLA MENÚ
+============================================================ */
+/* Marco normativo */
+.norm-section {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.norm-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #93c5fd;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.norm-cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+@media (max-width: 540px) { .norm-cards { grid-template-columns: 1fr; } }
+
+.norm-card {
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.nc-green  { background: #052e16; border: 1px solid #166534; }
+.nc-blue   { background: #0c1f5c; border: 1px solid #1e40af; }
+.nc-purple { background: #3b0764; border: 1px solid #6d28d9; }
+
+.nc-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 4px;
+  display: block;
+}
+.nc-green  .nc-name  { color: #4ade80; }
+.nc-blue   .nc-name  { color: #93c5fd; }
+.nc-purple .nc-name  { color: #d8b4fe; }
+
+.nc-desc { color: #94a3b8; }
+
+/* Categorías */
+.sec-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 480px) { .guide-grid { grid-template-columns: 1fr; } }
+
+.guide-card {
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  transition: transform .2s;
+  position: relative;
+  overflow: hidden;
+}
+.guide-card:hover { transform: translateY(-3px); }
+
+.guide-card.aprovechable  { background: #f0f4f8; border-color: #b0b8c1; }
+.guide-card.no-aprovechable { background: #1a1a1a; border-color: #555555; }
+.guide-card.organico      { background: #0e2b0e; border-color: #3da83d; }
+.guide-card.peligroso     { background: #3a0505; border-color: #c01010; }
+
+.gc-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.gc-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.aprovechable  .gc-badge { background: #d8dde3; border: 2px solid #9aa5b1; }
+.no-aprovechable .gc-badge { background: #2d2d2d; border: 2px solid #555; }
+.organico      .gc-badge { background: #1a4a1a; border: 2px solid #3da83d; }
+.peligroso     .gc-badge { background: #7a1010; border: 2px solid #c01010; }
+
+.gc-info {}
+.gc-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.aprovechable  .gc-name  { color: #1a2a3a; }
+.no-aprovechable .gc-name { color: #e0e0e0; }
+.organico      .gc-name  { color: #a8f0a8; }
+.peligroso     .gc-name  { color: #ffb3b3; }
+
+.gc-bolsa { font-size: 10px; font-weight: 700; color: var(--dim); letter-spacing: .5px; }
+
+.gc-desc { font-size: 11.5px; color: #94a3b8; line-height: 1.55; margin-bottom: 9px; }
+.aprovechable .gc-desc { color: #374151; }
+.aprovechable .gc-bolsa { color: #4a6a8a; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 7px;
+  letter-spacing: .2px;
+}
+.aprovechable  .tag { background: #c8d4de; color: #1a2a3a; border: 1px solid #9aa5b1; }
+.no-aprovechable .tag { background: #3d3d3d; color: #d6d3d1; border: 1px solid #666; }
+.organico      .tag { background: #1a5c1a; color: #b8f0b8; border: 1px solid #3da83d; }
+.peligroso     .tag { background: #8b1515; color: #ffcccc; border: 1px solid #c01010; }
+
+/* Niveles */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 400px) { .level-grid { grid-template-columns: 1fr; } }
+
+.level-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 18px 10px;
+  cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  transition: transform .2s, box-shadow .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  overflow: hidden;
+}
+.level-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.06);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.level-btn:hover::after { opacity: 1; }
+.level-btn:hover  { transform: translateY(-5px); }
+.level-btn:active { transform: scale(.95); }
+
+.level-btn.easy   { background: linear-gradient(150deg,#052e16,#166534); color:#dcfce7; box-shadow:0 6px 28px rgba(21,128,61,.4); }
+.level-btn.medium { background: linear-gradient(150deg,#271106,#92400e); color:#fef3c7; box-shadow:0 6px 28px rgba(180,83,9,.4); }
+.level-btn.hard   { background: linear-gradient(150deg,#1f0707,#991b1b); color:#fee2e2; box-shadow:0 6px 28px rgba(220,38,38,.4); }
+
+.lvl-ico  { font-size: 34px; }
+.lvl-nm   { font-size: 16px; }
+.lvl-info { font-size: 10px; font-family:'Nunito',sans-serif; font-weight:700; opacity:.75; text-align:center; line-height:1.5; }
+
+/* ============================================================
+   PANTALLA JUEGO
+============================================================ */
+.top-bar {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.stat-lbl {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--dim);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.stat-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
+}
+.sv-pts  { color: #fbbf24; }
+.sv-prog { color: var(--muted); font-size: 18px; }
+.sv-life { color: #f87171; font-size: 16px; }
+.sv-time { color: #34d399; }
+.sv-warn { color: #f97316; animation: blink .45s infinite alternate; }
+
+@keyframes blink { from{opacity:1}to{opacity:.3} }
+
+.prog-wrap {
+  background: var(--surface);
+  border-radius: 10px;
+  height: 7px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #86efac);
+  border-radius: 10px;
+  transition: width .5s ease;
+}
+
+/* Tip */
+.tip-box {
+  background: #0c1f5c;
+  border: 1px solid #1d4ed8;
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-size: 12px;
+  color: #93c5fd;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.tip-ico { font-size: 15px; flex-shrink: 0; }
+
+/* Zona del ítem */
+.item-zone {
+  background: var(--surface);
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 16px;
+  text-align: center;
+  margin-bottom: 12px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: border-color .3s, background .3s;
+}
+.item-zone.correct { border-color:#22c55e; background:#031a0a; }
+.item-zone.wrong   { border-color:#ef4444; background:#160303; }
+
+.item-bubble {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 58px;
+  margin-bottom: 12px;
+  transition: transform .25s;
+}
+.item-zone.correct .item-bubble { transform: scale(1.1); border-color:#22c55e; }
+.item-zone.wrong   .item-bubble { transform: scale(.88);  border-color:#ef4444; }
+
+.item-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(18px,4.5vw,24px);
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 5px;
+}
+
+.item-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  max-width: 300px;
+  line-height: 1.55;
+}
+
+.feedback-ol {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+  gap: 6px;
+}
+.feedback-ol.show { opacity: 1; }
+.feedback-ol.correct { background: rgba(34,197,94,.88); }
+.feedback-ol.wrong   { background: rgba(239,68,68,.88); }
+
+.fb-main {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 30px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.fb-sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,.9);
+}
+
+/* Contenedores */
+.bins-lbl {
+  font-size: 11px;
+  color: var(--dim);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.bins-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 520px) {
+  .bins-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+.bin-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 8px;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  transition: transform .15s, opacity .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  min-height: 94px;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: hidden;
+}
+/* Franja de color superior indicando el color normativo */
+.bin-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  border-radius: 16px 16px 0 0;
+}
+.bin-btn.aprovechable::before   { background: #ffffff; border-bottom: 1px solid #c0c8d0; }
+.bin-btn.no-aprovechable::before { background: #111111; }
+.bin-btn.organico::before        { background: #2ea82e; }
+.bin-btn.peligroso::before       { background: #dd1111; }
+.bin-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.08);
+  opacity: 0;
+  transition: opacity .15s;
+}
+.bin-btn:hover:not(:disabled)::after { opacity: 1; }
+.bin-btn:hover:not(:disabled)  { transform: translateY(-5px) scale(1.04); }
+.bin-btn:active:not(:disabled) { transform: scale(.92); }
+.bin-btn:disabled { opacity: .38; cursor: default; }
+
+/* ── Res. 2184/2019: BLANCO = Aprovechable ── */
+.bin-btn.aprovechable {
+  background: linear-gradient(155deg,#e8e8e8,#ffffff);
+  color: #1a1a2e;
+  border: 3px solid #b0b8c1;
+  box-shadow: 0 4px 20px rgba(200,210,220,.5);
+}
+.bin-btn.aprovechable .bin-ico { filter: none; }
+
+/* ── Res. 2184/2019: NEGRO = No Aprovechable ── */
+.bin-btn.no-aprovechable {
+  background: linear-gradient(155deg,#1a1a1a,#2d2d2d);
+  color: #e0e0e0;
+  border: 3px solid #555555;
+  box-shadow: 0 4px 20px rgba(0,0,0,.6);
+}
+
+/* ── Res. 2184/2019: VERDE = Orgánico ── */
+.bin-btn.organico {
+  background: linear-gradient(155deg,#1a4a1a,#2d7a2d);
+  color: #d4f7d4;
+  border: 3px solid #3da83d;
+  box-shadow: 0 4px 20px rgba(45,122,45,.55);
+}
+
+/* ── Res. 591/2024: ROJO = Peligroso ── */
+.bin-btn.peligroso {
+  background: linear-gradient(155deg,#5a0a0a,#c01010);
+  color: #ffe0e0;
+  border: 3px solid #e03030;
+  box-shadow: 0 4px 20px rgba(200,20,20,.55);
+}
+
+.bin-ico { font-size: 34px; }
+.bin-lbl { line-height: 1.3; }
+
+.exit-btn {
+  width: 100%;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s;
+  margin-top: 2px;
+}
+.exit-btn:hover { background: var(--surface2); }
+
+/* ============================================================
+   COMBO
+============================================================ */
+.combo-badge {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  background: linear-gradient(135deg,#d97706,#f59e0b);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 30px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 18px 36px;
+  border-radius: 20px;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform .38s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+  box-shadow: 0 8px 40px rgba(245,158,11,.5);
+}
+.combo-badge.show {
+  transform: translate(-50%,-50%) scale(1);
+  opacity: 1;
+}
+
+/* ============================================================
+   PANTALLA RESULTADOS
+============================================================ */
+#result-screen { text-align: center; padding: 22px 10px; }
+
+.res-hero { font-size: 82px; margin-bottom: 10px; }
+
+.res-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(22px,5vw,34px);
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.res-stars { font-size: 40px; margin-bottom: 8px; }
+
+.res-score {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(46px,10vw,68px);
+  color: #fbbf24;
+  margin-bottom: 16px;
+}
+
+.res-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 12px;
+  margin-bottom: 16px;
+}
+
+.rs-val { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:32px; color:var(--text); }
+.rs-lbl { font-size:10px; color:var(--dim); font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+
+.mistakes-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.mistakes-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: #f87171;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.mistake-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--surface2);
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.55;
+}
+.mistake-row:last-child { border-bottom: none; }
+.mr-emo { font-size: 24px; width: 30px; flex-shrink: 0; text-align: center; }
+.mr-name { font-weight: 800; color: var(--text); margin-bottom: 2px; }
+.ok  { color: #4ade80; font-weight: 800; }
+.bad { color: #f87171; font-weight: 800; }
+.mr-tip { color: #64748b; font-size: 11px; margin-top: 2px; }
+
+/* norm reminder in results */
+.norm-reminder {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 18px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: left;
+}
+.norm-reminder strong { color: var(--text); }
+
+.btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.btn-primary {
+  background: linear-gradient(135deg,#166534,#22c55e);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 32px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 4px 22px rgba(34,197,94,.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(34,197,94,.5); }
+.btn-primary:active { transform: scale(.96); }
+.btn-secondary:hover  { transform: translateY(-2px); background: var(--surface2); }
+.btn-secondary:active { transform: scale(.96); }
+
+/* ============================================================
+   BOTÓN DE SONIDO FLOTANTE
+============================================================ */
+#sound-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  z-index: 9999;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.18);
+  background: linear-gradient(135deg, #0d2040, #1b3460);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,.5);
+  transition: transform .2s, box-shadow .2s;
+  backdrop-filter: blur(6px);
+}
+#sound-toggle:hover { transform: scale(1.12); box-shadow: 0 6px 32px rgba(59,130,246,.4); }
+#sound-toggle:active { transform: scale(.92); }
+#sound-toggle.muted { opacity: .5; }
+
+/* Notificación de activación de audio */
+#audio-notice {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  z-index: 9998;
+  background: linear-gradient(135deg, #0d2040ee, #1b3460ee);
+  border: 1px solid rgba(59,130,246,.4);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c5fd;
+  max-width: 200px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .4s, transform .4s;
+  pointer-events: none;
+}
+#audio-notice.show { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.site-footer {
+  margin-top: 28px;
+  font-size: 10.5px;
+  color: var(--dim);
+  text-align: center;
+  padding: 0 16px;
+  line-height: 1.8;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  max-width: 840px;
+  width: 100%;
+}
+
+/* ============================================================
+   LOGO SENA ESQUINA
+============================================================ */
+.sena-corner {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  filter: drop-shadow(0 4px 18px rgba(0,200,60,0.55));
+  animation: sena-pulse 3s ease-in-out infinite;
+}
+
+@keyframes sena-pulse {
+  0%, 100% { filter: drop-shadow(0 4px 18px rgba(0,220,70,0.55)); }
+  50%       { filter: drop-shadow(0 4px 28px rgba(0,255,90,0.90)); }
+}
+
+.sena-corner-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #00c83a;
+  border-radius: 14px;
+  padding: 8px;
+  border: 2.5px solid #00ff55;
+  box-shadow: 0 0 0 3px rgba(0,220,70,0.25), 0 6px 24px rgba(0,180,50,0.5);
+}
+
+.sena-corner-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #00ff55;
+  text-shadow: 0 0 10px rgba(0,255,85,0.8);
+  background: rgba(0,20,10,0.75);
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,220,70,0.4);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .sena-corner { bottom: 12px; right: 12px; }
+  .sena-corner-img { width: 50px; height: 50px; border-radius: 10px; }
+  .sena-corner-label { font-size: 9px; letter-spacing: 1.5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     CABECERA INSTITUCIONAL
+============================================================ -->
+<header class="inst-header">
+  <div class="inst-top">
+    <div class="inst-logos">
+      <div class="inst-logo-box">🏥</div>
+      <div class="inst-logo-box">♻️</div>
+    </div>
+    <div class="norm-pills">
+      <span class="norm-pill pill-res2184">Res. 2184/2019</span>
+      <span class="norm-pill pill-dec351">Decreto 351/2014</span>
+      <span class="norm-pill pill-res591">Res. 591/2024</span>
+    </div>
+  </div>
+  <div class="inst-title-area">
+    <h1 class="main-title">
+      Gamificación para la <span>Gestión Integral</span> de los Residuos Sólidos<br>
+      Generados en las Instituciones de Atención en Salud
+    </h1>
+    <p class="title-sub">Aprendices de Regencia · Marina Contreras &amp; Karlena Álvarez</p>
+    <div class="title-divider"></div>
+  </div>
+</header>
+
+<!-- BOTÓN DE SONIDO FLOTANTE -->
+<button id="sound-toggle" title="Activar/Silenciar sonido" onclick="toggleSound()">🔊</button>
+<div id="audio-notice">🎵 Toca cualquier botón para activar el audio</div>
+
+<div id="app">
+
+<!-- ============================================================
+     MENÚ PRINCIPAL
+============================================================ -->
+<div id="menu-screen" class="screen active">
+
+  <!-- Marco normativo -->
+  <div class="norm-section" style="margin-top:4px;">
+    <div class="norm-section-title">📋 Marco normativo vigente</div>
+    <div class="norm-cards">
+      <div class="norm-card nc-green">
+        <span class="nc-name">Res. 2184 / 2019</span>
+        <span class="nc-desc">MinAmbiente. Código nacional de colores para separación de residuos sólidos en la fuente: <strong style="color:#4ade80">Blanco</strong> (aprovechables), <strong style="color:#4ade80">Verde</strong> (orgánicos) y <strong style="color:#4ade80">Negro</strong> (no aprovechables). Vigente desde enero 2021.</span>
+      </div>
+      <div class="norm-card nc-blue">
+        <span class="nc-name">Decreto 351 / 2014</span>
+        <span class="nc-desc">MinSalud. Reglamenta la gestión integral de residuos generados en la atención en salud y otras actividades. Derogó el Dec. 2676/2000 y estableció el PGIRASA como instrumento de planificación.</span>
+      </div>
+      <div class="norm-card nc-purple">
+        <span class="nc-name">Res. 591 / 2024</span>
+        <span class="nc-desc">MinSalud + MinAmbiente (abril 2024). Adopta el nuevo Manual para la Gestión Integral de Residuos en Atención en Salud. Reemplaza la Res. 1164/2002. Plazo de implementación: 18 meses.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guía de categorías -->
+  <div class="sec-title">🗂️ Clasificación de residuos</div>
+
+  <div class="guide-grid">
+
+    <div class="guide-card aprovechable">
+      <div class="gc-header">
+        <div class="gc-badge">♻️</div>
+        <div class="gc-info">
+          <div class="gc-name">Aprovechables</div>
+          <div class="gc-bolsa">Bolsa / Recipiente BLANCO · Res. 2184/2019</div>
+        </div>
+      </div>
+      <p class="gc-desc">Residuos reciclables <strong>sin contaminación biológica</strong>: papel, cartón, vidrio, plástico y metales limpios. Se reincorporan a cadenas productivas (economía circular).</p>
+      <div class="tags">
+        <span class="tag">Papel limpio</span>
+        <span class="tag">Cartón</span>
+        <span class="tag">Plástico limpio</span>
+        <span class="tag">Vidrio</span>
+        <span class="tag">Metales</span>
+        <span class="tag">Blísteres vacíos</span>
+      </div>
+    </div>
+
+    <div class="guide-card no-aprovechable">
+      <div class="gc-header">
+        <div class="gc-badge">🗑️</div>
+        <div class="gc-info">
+          <div class="gc-name">No Aprovechables</div>
+          <div class="gc-bolsa">Bolsa / Recipiente NEGRO · Res. 2184/2019</div>
+        </div>
+      </div>
+      <p class="gc-desc">Residuos sin valor de reciclaje, sin riesgo biológico ni químico. Destinados a <strong>relleno sanitario</strong>. No pueden mezclarse con peligrosos ni orgánicos.</p>
+      <div class="tags">
+        <span class="tag">Icopor</span>
+        <span class="tag">Empaques multicapa</span>
+        <span class="tag">Papel carbón</span>
+        <span class="tag">Cinta adhesiva</span>
+        <span class="tag">Bolígrafos</span>
+      </div>
+    </div>
+
+    <div class="guide-card organico">
+      <div class="gc-header">
+        <div class="gc-badge">🌱</div>
+        <div class="gc-info">
+          <div class="gc-name">Orgánicos</div>
+          <div class="gc-bolsa">Bolsa / Recipiente VERDE · Res. 2184/2019</div>
+        </div>
+      </div>
+      <p class="gc-desc">Residuos <strong>biodegradables</strong> de origen vegetal o animal, sin contacto con fluidos corporales ni sustancias peligrosas. Aptos para compostaje.</p>
+      <div class="tags">
+        <span class="tag">Restos comida</span>
+        <span class="tag">Vegetales</span>
+        <span class="tag">Jardín</span>
+        <span class="tag">Café/té</span>
+        <span class="tag">Cáscaras</span>
+      </div>
+    </div>
+
+    <div class="guide-card peligroso">
+      <div class="gc-header">
+        <div class="gc-badge">⚠️</div>
+        <div class="gc-info">
+          <div class="gc-name">Peligrosos</div>
+          <div class="gc-bolsa">Bolsa ROJA · Guardián ROJO · Res. 591/2024</div>
+        </div>
+      </div>
+      <p class="gc-desc">Residuos con <strong>riesgo biológico-infeccioso, químico o cortopunzante</strong> (Res. 591/2024). Requieren gestión diferenciada: biosanitarios, anatomopatológicos, cortopunzantes, fármacos, reactivos.</p>
+      <div class="tags">
+        <span class="tag">Jeringas</span>
+        <span class="tag">Gasas c/sangre</span>
+        <span class="tag">Guantes usados</span>
+        <span class="tag">Medicamentos</span>
+        <span class="tag">Reactivos</span>
+        <span class="tag">Bisturís</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Niveles -->
+  <div class="sec-title" style="margin-top:22px;">🎮 Selecciona el nivel</div>
+
+  <div class="level-grid">
+    <button class="level-btn easy" onclick="startGame('easy')">
+      <span class="lvl-ico">🌱</span>
+      <span class="lvl-nm">Principiante</span>
+      <span class="lvl-info">60 seg · 10 residuos<br>Con pistas normativas</span>
+    </button>
+    <button class="level-btn medium" onclick="startGame('medium')">
+      <span class="lvl-ico">⚕️</span>
+      <span class="lvl-nm">Profesional</span>
+      <span class="lvl-info">45 seg · 15 residuos<br>Sin pistas</span>
+    </button>
+    <button class="level-btn hard" onclick="startGame('hard')">
+      <span class="lvl-ico">🏥</span>
+      <span class="lvl-nm">Experto</span>
+      <span class="lvl-info">30 seg · 20 residuos<br>Casos frontera difíciles</span>
+    </button>
+  </div>
+
+</div><!-- /menu-screen -->
+
+<!-- ============================================================
+     PANTALLA DE JUEGO
+============================================================ -->
+<div id="game-screen" class="screen">
+
+  <div class="top-bar">
+    <div class="stat-card">
+      <div class="stat-lbl">Puntos</div>
+      <div class="stat-val sv-pts" id="s-pts">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Progreso</div>
+      <div class="stat-val sv-prog" id="s-prg">0/10</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Vidas</div>
+      <div class="stat-val sv-life" id="s-lif">❤️❤️❤️</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Tiempo</div>
+      <div class="stat-val sv-time" id="s-tim">60</div>
+    </div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+  </div>
+
+  <div class="tip-box" id="tip-box" style="display:none">
+    <span class="tip-ico">💡</span>
+    <span id="tip-txt"></span>
+  </div>
+
+  <div class="item-zone" id="item-zone">
+    <div class="item-bubble" id="item-emo">🗑️</div>
+    <div class="item-name" id="item-name">Cargando...</div>
+    <div class="item-hint" id="item-hint"></div>
+    <div class="feedback-ol" id="feedback-ol">
+      <span class="fb-main" id="fb-main"></span>
+      <span class="fb-sub"  id="fb-sub"></span>
+    </div>
+  </div>
+
+  <div class="bins-lbl">¿En cuál contenedor va este residuo? · Res. 2184/2019 · Res. 591/2024</div>
+  <div class="bins-grid">
+    <button class="bin-btn aprovechable" id="b-aprovechable" onclick="classify('aprovechable')">
+      <span class="bin-ico">♻️</span>
+      <span class="bin-lbl">Aprovechable<br><small style="font-size:9px;opacity:.7">Bolsa BLANCA</small></span>
+    </button>
+    <button class="bin-btn no-aprovechable" id="b-no-aprovechable" onclick="classify('no-aprovechable')">
+      <span class="bin-ico">🗑️</span>
+      <span class="bin-lbl">No Aprovechable<br><small style="font-size:9px;opacity:.7">Bolsa NEGRA</small></span>
+    </button>
+    <button class="bin-btn organico" id="b-organico" onclick="classify('organico')">
+      <span class="bin-ico">🌱</span>
+      <span class="bin-lbl">Orgánico<br><small style="font-size:9px;opacity:.7">Bolsa VERDE</small></span>
+    </button>
+    <button class="bin-btn peligroso" id="b-peligroso" onclick="classify('peligroso')">
+      <span class="bin-ico">⚠️</span>
+      <span class="bin-lbl">Peligroso<br><small style="font-size:9px;opacity:.7">Bolsa ROJA</small></span>
+    </button>
+  </div>
+
+  <button class="exit-btn" onclick="if(confirm('¿Salir al menú principal?')){clearInterval(G.iv);showScreen('menu-screen');}">
+    🏠 Volver al menú
+  </button>
+
+</div><!-- /game-screen -->
+
+<!-- ============================================================
+     PANTALLA RESULTADOS
+============================================================ -->
+<div id="result-screen" class="screen">
+
+  <div class="res-hero" id="r-icon">🏆</div>
+  <div class="res-title" id="r-title">¡Excelente!</div>
+  <div class="res-stars" id="r-stars">⭐⭐⭐</div>
+  <div class="res-score" id="r-score">0 pts</div>
+
+  <div class="res-stats">
+    <div><div class="rs-val" id="r-ok">0</div><div class="rs-lbl">✅ Correctas</div></div>
+    <div><div class="rs-val" id="r-err">0</div><div class="rs-lbl">❌ Errores</div></div>
+    <div><div class="rs-val" id="r-acc">0%</div><div class="rs-lbl">🎯 Precisión</div></div>
+  </div>
+
+  <div class="mistakes-box" id="mis-box" style="display:none">
+    <div class="mistakes-title">📋 Residuos para repasar</div>
+    <div id="mis-list"></div>
+  </div>
+
+  <div class="norm-reminder">
+    <strong>Recuerda:</strong> Según la <strong>Resolución 591 de 2024</strong> (MinSalud + MinAmbiente), toda IAS debe contar con un <strong>PGIRASA</strong> actualizado. La <strong>Resolución 2184 de 2019</strong> establece los colores blanco, negro y verde para residuos no peligrosos. Los residuos peligrosos siguen usando <strong>bolsa roja</strong> conforme al manual adoptado por la Res. 591/2024.
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-primary" onclick="restartLevel()">🔄 Jugar de nuevo</button>
+    <button class="btn-secondary" onclick="showScreen('menu-screen')">🏠 Menú principal</button>
+  </div>
+
+</div><!-- /result-screen -->
+
+</div><!-- /app -->
+
+<!-- Combo -->
+<div class="combo-badge" id="combo-badge">🔥 ¡COMBO!</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="site-footer">
+  <strong>Gamificación para la Gestión Integral de los Residuos Sólidos Generados en las Instituciones de Atención en Salud</strong><br>
+  Normativa: Resolución 2184 de 2019 (MinAmbiente) · Decreto 351 de 2014 (MinSalud) · Resolución Conjunta 591 de 2024 (MinSalud + MinAmbiente)<br>
+  Aprendices de Regencia · Marina Contreras &amp; Karlena Álvarez
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+// ======================================================
+// BASE DE DATOS DE RESIDUOS — actualizada Res.591/2024
+// ======================================================
+const ITEMS = [
+  // ── APROVECHABLES ── bolsa BLANCA (Res. 2184/2019)
+  { e:'📄', n:'Hoja de papel limpia',
+    c:'aprovechable', d:1,
+    h:'Papel sin contaminación biológica → Bolsa BLANCA (Res. 2184/2019). Se puede reciclar y reincorporar a la cadena productiva.' },
+
+  { e:'📦', n:'Caja de cartón limpia',
+    c:'aprovechable', d:1,
+    h:'Cartón limpio y seco → Bolsa BLANCA. Material aprovechable según Res. 2184/2019.' },
+
+  { e:'🍶', n:'Botella plástica vacía y limpia',
+    c:'aprovechable', d:1,
+    h:'Plástico sin residuos biológicos → Bolsa BLANCA. Res. 2184/2019 lo clasifica como aprovechable.' },
+
+  { e:'🥛', n:'Frasco de vidrio vacío y limpio',
+    c:'aprovechable', d:1,
+    h:'Vidrio limpio → Bolsa BLANCA. Múltiples ciclos de reciclaje sin perder calidad.' },
+
+  { e:'🗞️', n:'Periódico y revistas viejas',
+    c:'aprovechable', d:1,
+    h:'Papel limpio → Bolsa BLANCA (Res. 2184/2019). Aprovechable si no tiene contacto biológico.' },
+
+  { e:'📁', n:'Carpeta de archivo usada',
+    c:'aprovechable', d:2,
+    h:'Cartón/papel sin contaminación → Bolsa BLANCA. Aprovechable según Res. 2184/2019.' },
+
+  { e:'🔩', n:'Partes metálicas de equipo (sin contacto biológico)',
+    c:'aprovechable', d:3,
+    h:'Metales sin contaminación biológica → Bolsa BLANCA. Res. 2184/2019 incluye metales entre los aprovechables.' },
+
+  { e:'💊', n:'Blíster de pastillas vacío (sin residuos)',
+    c:'aprovechable', d:3,
+    h:'Aluminio + plástico VACÍO y limpio → Bolsa BLANCA. Si contiene restos de medicamento → ROJO (peligroso).' },
+
+  { e:'🖨️', n:'Papel de impresora sin usar',
+    c:'aprovechable', d:2,
+    h:'Papel limpio → Bolsa BLANCA. Separar en la fuente es obligatorio según Decreto 351/2014.' },
+
+  // ── NO APROVECHABLES ── bolsa NEGRA (Res. 2184/2019)
+  { e:'🧻', n:'Papel toalla usado (sin sangre)',
+    c:'no-aprovechable', d:1,
+    h:'Papel húmedo/sucio sin valor de reciclaje → Bolsa NEGRA (Res. 2184/2019). No va a rojo si no tiene contacto biológico clínico.' },
+
+  { e:'🪣', n:'Bandeja de icopor / poliestireno',
+    c:'no-aprovechable', d:1,
+    h:'Icopor no es aceptado por recicladores → Bolsa NEGRA. Relleno sanitario según Res. 2184/2019.' },
+
+  { e:'🍴', n:'Cubiertos plásticos usados (cafetería)',
+    c:'no-aprovechable', d:2,
+    h:'Plástico mezclado o sucio → Bolsa NEGRA. Sin valor de reciclaje.' },
+
+  { e:'🧃', n:'Caja de jugo Tetra Pak',
+    c:'no-aprovechable', d:2,
+    h:'Empaque multicapa (cartón+aluminio+plástico) → Bolsa NEGRA. Difícil separación según Res. 2184/2019.' },
+
+  { e:'🖊️', n:'Bolígrafo sin tinta',
+    c:'no-aprovechable', d:2,
+    h:'Plástico mixto no separable → Bolsa NEGRA. Sin valor de aprovechamiento.' },
+
+  { e:'🎨', n:'Cinta adhesiva de embalaje',
+    c:'no-aprovechable', d:3,
+    h:'Mezcla de materiales → Bolsa NEGRA. No se puede separar para reciclaje.' },
+
+  { e:'🧼', n:'Jabón de barra agotado',
+    c:'no-aprovechable', d:2,
+    h:'Residuo de consumo personal sin riesgo biológico clínico → Bolsa NEGRA.' },
+
+  { e:'🩺', n:'Estetoscopio roto (sin contacto con paciente infectado)',
+    c:'no-aprovechable', d:3,
+    h:'Equipo médico sin riesgo biológico confirmado → Bolsa NEGRA. Si tuvo contacto biológico → evaluar como peligroso (Res.591/2024).' },
+
+  { e:'🖥️', n:'Empaque de foam de monitor',
+    c:'no-aprovechable', d:2,
+    h:'Espuma de embalaje → Bolsa NEGRA. No aprovechable según Res. 2184/2019.' },
+
+  // ── ORGÁNICOS ── bolsa VERDE (Res. 2184/2019)
+  { e:'🍎', n:'Restos de fruta (cafetería)',
+    c:'organico', d:1,
+    h:'Restos de alimentos biodegradables → Bolsa VERDE (Res. 2184/2019). Aptos para compostaje.' },
+
+  { e:'🌿', n:'Ramas y hojas del jardín institucional',
+    c:'organico', d:1,
+    h:'Material vegetal → Bolsa VERDE. Biodegradable sin sustancias peligrosas.' },
+
+  { e:'🥗', n:'Sobras de ensalada (sin contacto clínico)',
+    c:'organico', d:1,
+    h:'Alimentos sin fluidos corporales → Bolsa VERDE (Res. 2184/2019). Separación obligatoria Dec. 351/2014.' },
+
+  { e:'☕', n:'Borra de café y filtros de papel',
+    c:'organico', d:1,
+    h:'Residuo orgánico → Bolsa VERDE. Excelente para compostaje institucional.' },
+
+  { e:'🍌', n:'Cáscara de plátano y frutas',
+    c:'organico', d:1,
+    h:'Cáscaras vegetales → Bolsa VERDE. Biodegradables, no contaminados.' },
+
+  { e:'🌱', n:'Plantas secas de maceta',
+    c:'organico', d:2,
+    h:'Material vegetal sin sustancias tóxicas → Bolsa VERDE (Res. 2184/2019).' },
+
+  { e:'🥚', n:'Cáscara de huevo (cocina/cafetería)',
+    c:'organico', d:2,
+    h:'Orgánico compostable → Bolsa VERDE. No tiene riesgo biológico clínico.' },
+
+  { e:'🫖', n:'Bolsa de té usada',
+    c:'organico', d:3,
+    h:'Té + filtro de papel biodegradable → Bolsa VERDE. Res. 2184/2019: orgánico aprovechable para compost.' },
+
+  { e:'🥦', n:'Verduras sobrantes del comedor hospitalario',
+    c:'organico', d:2,
+    h:'Restos vegetales sin contacto clínico → Bolsa VERDE. Gestión obligatoria según Dec. 351/2014.' },
+
+  // ── PELIGROSOS ── bolsa ROJA / Guardián ROJO (Res. 591/2024)
+  { e:'💉', n:'Jeringa usada con aguja',
+    c:'peligroso', d:1,
+    h:'Cortopunzante con riesgo biológico → Guardián ROJO (Res. 591/2024). NUNCA en bolsa ordinaria. Manejo diferenciado obligatorio.' },
+
+  { e:'🩹', n:'Gasa o apósito con sangre',
+    c:'peligroso', d:1,
+    h:'Material biosanitario con fluidos → Bolsa ROJA (Res. 591/2024). Riesgo biológico-infeccioso. Tratamiento obligatorio.' },
+
+  { e:'🧤', n:'Guantes de látex usados en procedimiento',
+    c:'peligroso', d:1,
+    h:'EPP con contacto biológico → Bolsa ROJA (Res. 591/2024). Residuo biosanitario infeccioso.' },
+
+  { e:'💊', n:'Medicamentos vencidos o parcialmente consumidos',
+    c:'peligroso', d:1,
+    h:'Fármacos → Bolsa ROJA (Res. 591/2024). Residuo peligroso con características de toxicidad. Gestión externa especializada.' },
+
+  { e:'🩼', n:'Bisturí desechable usado',
+    c:'peligroso', d:1,
+    h:'Cortopunzante → Guardián ROJO (Res. 591/2024). Nunca en bolsa común. Recipiente rígido resistente a punción.' },
+
+  { e:'🩻', n:'Película radiográfica de Rayos X',
+    c:'peligroso', d:2,
+    h:'Contiene compuestos de plata → Peligroso especial (Res. 591/2024 + Dec.351/2014). Gestor autorizado externo.' },
+
+  { e:'🧫', n:'Muestra biológica de laboratorio',
+    c:'peligroso', d:2,
+    h:'Cultivos y muestras → Alto riesgo biológico (Res. 591/2024). Bolsa ROJA + tratamiento previo (autoclave o incineración).' },
+
+  { e:'🔬', n:'Reactivo de laboratorio agotado',
+    c:'peligroso', d:2,
+    h:'Reactivo químico → Peligroso (Res. 591/2024). Características de toxicidad. Gestor externo autorizado.' },
+
+  { e:'🧴', n:'Frasco de formaldehído / formalina',
+    c:'peligroso', d:2,
+    h:'Producto químico cancerígeno → Bolsa ROJA / recipiente especial (Res. 591/2024). Prohibido en bolsa ordinaria.' },
+
+  { e:'🪤', n:'Mascarilla N95 / quirúrgica usada',
+    c:'peligroso', d:2,
+    h:'EPP con posible carga viral → Bolsa ROJA (Res. 591/2024). Residuo biosanitario. No va a bolsa negra ni verde.' },
+
+  { e:'🩺', n:'Catéter venoso central usado',
+    c:'peligroso', d:3,
+    h:'Dispositivo con contacto sanguíneo → Bolsa ROJA / biosanitario (Res. 591/2024). Riesgo infeccioso alto.' },
+
+  { e:'🩸', n:'Bolsa de sangre vencida o rechazada',
+    c:'peligroso', d:3,
+    h:'Hemoderivado → Bolsa ROJA (Res. 591/2024). Residuo biológico de alto riesgo infeccioso.' },
+
+  { e:'🧪', n:'Suero fisiológico abierto y sin utilizar',
+    c:'peligroso', d:3,
+    h:'Una vez abierto puede contaminarse → Bolsa ROJA (Res. 591/2024). Precaución: posible contaminación ambiental.' },
+
+  { e:'🪥', n:'Cepillo de dientes de paciente hospitalizado',
+    c:'peligroso', d:3,
+    h:'Artículo personal con posible carga microbiana → Bolsa ROJA (Res. 591/2024). Residuo biosanitario infeccioso.' },
+
+  { e:'🩱', n:'Ropa hospitalaria con sangre',
+    c:'peligroso', d:3,
+    h:'Textil contaminado con fluidos → Bolsa ROJA (Res. 591/2024). Requiere lavado hospitalario especializado o incineración.' },
+];
+
+// ======================================================
+// TIPS POR CATEGORÍA
+// ======================================================
+const TIPS = {
+  'aprovechable':
+    '♻️ BLANCO (Res. 2184/2019): papel, cartón, vidrio, plástico y metales LIMPIOS sin contaminación biológica ni química.',
+  'no-aprovechable':
+    '🗑️ NEGRO (Res. 2184/2019): sin valor de reciclaje, sin riesgo biológico ni químico. Destinados a relleno sanitario.',
+  'organico':
+    '🌱 VERDE (Res. 2184/2019): biodegradables de origen vegetal o animal SIN contacto con fluidos corporales ni sustancias peligrosas.',
+  'peligroso':
+    '⚠️ ROJO (Res. 591/2024): contacto con sangre, fluidos, riesgo biológico-infeccioso, cortopunzantes, químicos tóxicos o fármacos.',
+};
+
+const CAT = {
+  'aprovechable':   '♻️ Aprovechable (Blanca)',
+  'no-aprovechable':'🗑️ No Aprovechable (Negra)',
+  'organico':       '🌱 Orgánico (Verde)',
+  'peligroso':      '⚠️ Peligroso (Roja)',
+};
+
+// ======================================================
+// CONFIGURACIÓN DE NIVELES
+// ======================================================
+const LEVELS = {
+  easy:   { time:60, count:10, maxD:2, hints:true  },
+  medium: { time:45, count:15, maxD:3, hints:false },
+  hard:   { time:30, count:20, maxD:3, hints:false },
+};
+
+// ======================================================
+// ESTADO GLOBAL
+// ======================================================
+const G = {
+  level:'easy', items:[], idx:0,
+  score:0, lives:3, timer:60, iv:null,
+  mistakes:[], correct:0, combo:0, answered:false,
+};
+
+// ======================================================
+// UTILIDADES
+// ======================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function el(id){ return document.getElementById(id); }
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  el(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ======================================================
+// INICIO DEL JUEGO
+// ======================================================
+function startGame(level) {
+  SFX.init();
+  G.level = level;
+  const cfg = LEVELS[level];
+  const pool = ITEMS.filter(i => i.d <= cfg.maxD);
+  G.items   = shuffle(pool).slice(0, cfg.count);
+  G.idx     = 0; G.score = 0; G.lives = 3;
+  G.timer   = cfg.time; G.mistakes = [];
+  G.correct = 0; G.combo = 0; G.answered = false;
+
+  // 🔊 Sonido de suspenso de entrada según nivel
+  SFX.selectLevel();
+  setTimeout(() => {
+    if (level === 'easy')   SFX.levelIntroEasy();
+    if (level === 'medium') SFX.levelIntroMedium();
+    if (level === 'hard')   SFX.levelIntroHard();
+    setTimeout(() => SFX.startBgMusic(level), 1800);
+  }, 200);
+
+  showScreen('game-screen');
+  updateHUD(); showItem(); startTimer();
+}
+
+// ======================================================
+// TEMPORIZADOR
+// ======================================================
+function startTimer() {
+  clearInterval(G.iv);
+  G.iv = setInterval(() => {
+    G.timer--;
+    const te = el('s-tim');
+    te.textContent = G.timer;
+    te.className = 'stat-val ' + (G.timer <= 10 ? 'sv-warn' : 'sv-time');
+    // 🔊 Ticks de urgencia
+    if (G.timer <= 5)  SFX.timerUrgent();
+    else if (G.timer <= 10) SFX.timerTick();
+    if (G.timer <= 0) { clearInterval(G.iv); endGame('timeout'); }
+  }, 1000);
+}
+
+// ======================================================
+// MOSTRAR ÍTEM
+// ======================================================
+function showItem() {
+  if (G.idx >= G.items.length) { clearInterval(G.iv); endGame('completed'); return; }
+  G.answered = false;
+  const item = G.items[G.idx];
+  const cfg  = LEVELS[G.level];
+
+  el('item-emo').textContent  = item.e;
+  el('item-name').textContent = item.n;
+  el('item-hint').textContent = cfg.hints ? item.h : '';
+
+  el('item-zone').className = 'item-zone';
+  el('feedback-ol').className = 'feedback-ol';
+  el('fb-main').textContent = '';
+  el('fb-sub').textContent  = '';
+
+  const tb = el('tip-box');
+  if (cfg.hints) { tb.style.display='flex'; el('tip-txt').textContent = TIPS[item.c]; }
+  else           { tb.style.display='none'; }
+
+  // 🔊 Sonido de nuevo ítem
+  if (G.idx > 0) SFX.newItem();
+
+  setBins(true);
+  updateProg();
+}
+
+// ======================================================
+// CLASIFICAR
+// ======================================================
+function classify(chosen) {
+  if (G.answered) return;
+  G.answered = true;
+  setBins(false);
+
+  const item = G.items[G.idx];
+  const ok   = chosen === item.c;
+
+  if (ok) {
+    const bonus = G.combo >= 2 ? 200 : 100;
+    G.score += bonus; G.correct++; G.combo++;
+    el('item-zone').className = 'item-zone correct';
+    el('fb-main').textContent = G.combo>=3 ? '🔥 ¡COMBO!' : '✅ ¡CORRECTO!';
+    el('fb-sub').textContent  = G.combo>=3 ? `+${bonus} pts (×2 combo)` : '+100 pts';
+    el('feedback-ol').className = 'feedback-ol correct show';
+    // 🔊 Sonido de respuesta correcta
+    if (G.combo >= 3) {
+      SFX.comboSound(G.combo);
+      showCombo(G.combo);
+    } else {
+      SFX.correct();
+    }
+  } else {
+    G.lives--; G.combo = 0;
+    G.mistakes.push({ item, chosen });
+    el('item-zone').className = 'item-zone wrong';
+    el('fb-main').textContent = '❌ INCORRECTO';
+    el('fb-sub').textContent  = 'Era: ' + CAT[item.c];
+    el('feedback-ol').className = 'feedback-ol wrong show';
+    // 🔊 Sonido de error / pérdida de vida
+    if (G.lives <= 1) SFX.lastLife();
+    else              SFX.wrong();
+    updateHUD();
+    if (G.lives <= 0) {
+      setTimeout(() => { clearInterval(G.iv); endGame('noLives'); }, 1300);
+      return;
+    }
+  }
+
+  updateHUD();
+  G.idx++;
+  setTimeout(showItem, 1250);
+}
+
+// ======================================================
+// COMBO
+// ======================================================
+function showCombo(n) {
+  const b = el('combo-badge');
+  b.textContent = `🔥 ¡COMBO x${n}! +200 pts`;
+  b.classList.add('show');
+  setTimeout(() => b.classList.remove('show'), 1500);
+}
+
+// ======================================================
+// HUD
+// ======================================================
+function updateHUD() {
+  el('s-pts').textContent = G.score;
+  el('s-lif').textContent = '❤️'.repeat(Math.max(0,G.lives)) + '🖤'.repeat(Math.max(0,3-G.lives));
+}
+function updateProg() {
+  const pct = (G.idx / G.items.length) * 100;
+  el('prog-fill').style.width = pct + '%';
+  el('s-prg').textContent = `${G.idx}/${G.items.length}`;
+}
+function setBins(on) {
+  ['aprovechable','no-aprovechable','organico','peligroso'].forEach(c => {
+    el('b-'+c).disabled = !on;
+  });
+}
+
+// ======================================================
+// FIN DEL JUEGO
+// ======================================================
+function endGame(reason) {
+  SFX.stopBgMusic();
+  showScreen('result-screen');
+  const total = G.correct + G.mistakes.length;
+  const acc   = total > 0 ? Math.round(G.correct / total * 100) : 0;
+
+  el('r-score').textContent = G.score + ' pts';
+  el('r-ok').textContent  = G.correct;
+  el('r-err').textContent = G.mistakes.length;
+  el('r-acc').textContent = acc + '%';
+
+  let icon, title, stars, starCount = 0;
+  if      (acc >= 90){ icon='🏆'; title='¡Experto en gestión de residuos!'; stars='⭐⭐⭐'; starCount=3; }
+  else if (acc >= 70){ icon='🎓'; title='¡Buen desempeño profesional!';     stars='⭐⭐';   starCount=2; }
+  else if (acc >= 50){ icon='📚'; title='Sigue practicando la normativa';    stars='⭐';     starCount=1; }
+  else               { icon='🔄'; title='Repasar Res. 591/2024 y 2184/2019'; stars='';       starCount=0; }
+
+  if (reason === 'timeout') { icon='⏰'; title='¡Se acabó el tiempo!'; }
+  if (reason === 'noLives') { icon='💔'; title='¡Sin vidas! Inténtalo de nuevo'; }
+
+  el('r-icon').textContent  = icon;
+  el('r-title').textContent = title;
+  el('r-stars').textContent = stars;
+
+  // 🔊 Sonido de resultado
+  setTimeout(() => {
+    if (reason === 'timeout')   SFX.timeout();
+    else if (reason === 'noLives') SFX.gameOver();
+    else SFX.victory(starCount);
+  }, 300);
+
+  if (G.mistakes.length > 0) {
+    el('mis-box').style.display = 'block';
+    el('mis-list').innerHTML = G.mistakes.slice(0, 8).map(m =>
+      `<div class="mistake-row">
+        <span class="mr-emo">${m.item.e}</span>
+        <div>
+          <div class="mr-name">${m.item.n}</div>
+          <div>Correcto: <span class="ok">${CAT[m.item.c]}</span> · Pusiste: <span class="bad">${CAT[m.chosen]}</span></div>
+          <div class="mr-tip">${m.item.h}</div>
+        </div>
+      </div>`
+    ).join('');
+  } else {
+    el('mis-box').style.display = 'none';
+  }
+}
+
+function restartLevel() { SFX.selectLevel(); startGame(G.level); }
+
+// ======================================================
+// ██████╗  MOTOR DE AUDIO PROFESIONAL ██████╗
+// Web Audio API – sintetizado, sin archivos externos
+// ======================================================
+const SFX = (() => {
+  let ctx = null;
+  let muted = false;
+  let masterGain = null;
+  let bgNode = null;
+  let bgGain = null;
+  let initialized = false;
+
+  function init() {
+    if (initialized) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    masterGain = ctx.createGain();
+    masterGain.gain.value = 0.85;
+    masterGain.connect(ctx.destination);
+    initialized = true;
+  }
+
+  function resume() {
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+
+  function osc(freq, type, startTime, dur, gainVal, attack, release) {
+    if (muted || !initialized) return;
+    resume();
+    const g = ctx.createGain();
+    g.connect(masterGain);
+    const o = ctx.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, startTime);
+    g.gain.setValueAtTime(0, startTime);
+    g.gain.linearRampToValueAtTime(gainVal, startTime + (attack || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur - (release || 0.02));
+    o.connect(g);
+    o.start(startTime);
+    o.stop(startTime + dur);
+  }
+
+  function noise(dur, gainVal, startTime, filterFreq) {
+    if (muted || !initialized) return;
+    resume();
+    const bufSize = ctx.sampleRate * dur;
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = filterFreq || 1000;
+    filter.Q.value = 0.5;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(gainVal, startTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+    src.connect(filter);
+    filter.connect(g);
+    g.connect(masterGain);
+    src.start(startTime);
+    src.stop(startTime + dur);
+  }
+
+  function chord(freqs, type, startTime, dur, gainVal) {
+    freqs.forEach((f, i) => osc(f, type, startTime + i * 0.03, dur, gainVal / freqs.length, 0.04, 0.1));
+  }
+
+  // ── SONIDOS DE NIVEL ──────────────────────────────────────
+
+  // Suspenso de entrada al juego (nivel fácil): melodía misteriosa
+  function levelIntroEasy() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.05;
+    // Bajo pulsante
+    [0, 0.4, 0.8, 1.2, 1.6].forEach(dt =>
+      osc(55, 'sine', t + dt, 0.35, 0.35, 0.01, 0.1)
+    );
+    // Melodía de suspenso suave
+    const melody = [261, 293, 261, 246, 220, 246, 261];
+    melody.forEach((f, i) => osc(f, 'triangle', t + 0.1 + i * 0.25, 0.22, 0.18, 0.02, 0.08));
+    // Acorde ambiental
+    chord([130, 164, 195], 'sine', t + 0.5, 1.5, 0.2);
+  }
+
+  // Suspenso de entrada nivel medio: más tenso
+  function levelIntroMedium() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.05;
+    // Pulso de bombo grave
+    [0, 0.5, 1.0].forEach(dt => {
+      osc(80, 'sine', t + dt, 0.3, 0.5, 0.005, 0.12);
+      osc(40, 'sine', t + dt, 0.2, 0.6, 0.005, 0.15);
+    });
+    // Cuerda tensa
+    const tense = [196, 220, 196, 174, 196];
+    tense.forEach((f, i) => osc(f, 'sawtooth', t + 0.2 + i * 0.3, 0.25, 0.12, 0.03, 0.1));
+    // Zumbido de tensión
+    osc(110, 'sawtooth', t + 0.8, 1.2, 0.08, 0.2, 0.4);
+    noise(0.15, 0.12, t + 1.0, 400);
+  }
+
+  // Suspenso de entrada nivel difícil: alarma intensa
+  function levelIntroHard() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.05;
+    // Bombo industrial
+    [0, 0.33, 0.66, 1.0, 1.33].forEach(dt => {
+      osc(60, 'sine', t + dt, 0.28, 0.7, 0.003, 0.1);
+      osc(30, 'sine', t + dt, 0.2, 0.8, 0.003, 0.12);
+      noise(0.08, 0.2, t + dt, 200);
+    });
+    // Alarma estroboscópica
+    [0, 0.16, 0.33, 0.5, 0.66, 0.83].forEach(dt =>
+      osc(880 + dt * 200, 'square', t + 0.1 + dt, 0.12, 0.1, 0.005, 0.04)
+    );
+    // Tensión sostenida
+    osc(146, 'sawtooth', t + 0.5, 1.5, 0.15, 0.1, 0.5);
+    osc(155, 'sawtooth', t + 0.5, 1.5, 0.1, 0.1, 0.5);
+  }
+
+  // ── RESPUESTA CORRECTA ────────────────────────────────────
+  function correct() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.02;
+    // Fanfarria positiva ascendente
+    const notes = [523, 659, 784, 1046];
+    notes.forEach((f, i) => osc(f, 'triangle', t + i * 0.09, 0.18, 0.35, 0.01, 0.06));
+    // Shimmer de premio
+    [1046, 1318, 1568].forEach((f, i) =>
+      osc(f, 'sine', t + 0.2 + i * 0.06, 0.15, 0.2, 0.01, 0.08)
+    );
+    // Click de confirmación
+    noise(0.04, 0.3, t, 3000);
+  }
+
+  // ── COMBO ─────────────────────────────────────────────────
+  function comboSound(n) {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.02;
+    const multiplier = Math.min(n, 8);
+    // Arpeggio épico que escala con el combo
+    const baseFreqs = [261, 329, 392, 523, 659, 784, 1046, 1318];
+    const freqs = baseFreqs.slice(0, Math.min(multiplier, 6));
+    freqs.forEach((f, i) => osc(f, 'triangle', t + i * 0.07, 0.22, 0.4, 0.01, 0.08));
+    // Acorde de triunfo
+    chord([523, 659, 784, 1046], 'sine', t + freqs.length * 0.07, 0.5, 0.5);
+    // Shimmer final
+    [2093, 2637].forEach((f, i) => osc(f, 'sine', t + 0.4 + i * 0.05, 0.2, 0.25, 0.01, 0.12));
+    // Ruido de fanfarria
+    noise(0.08, 0.25, t + 0.35, 5000);
+  }
+
+  // ── RESPUESTA INCORRECTA ──────────────────────────────────
+  function wrong() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.02;
+    // Golpe grave de error
+    osc(150, 'sawtooth', t, 0.12, 0.5, 0.005, 0.05);
+    osc(110, 'sawtooth', t + 0.04, 0.25, 0.55, 0.005, 0.1);
+    osc(80, 'square', t + 0.1, 0.3, 0.45, 0.005, 0.15);
+    // Descenso dramático
+    const g = ctx.createGain();
+    g.connect(masterGain);
+    const o = ctx.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(300, t + 0.15);
+    o.frequency.exponentialRampToValueAtTime(60, t + 0.6);
+    g.gain.setValueAtTime(0.3, t + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+    o.connect(g);
+    o.start(t + 0.15);
+    o.stop(t + 0.7);
+    noise(0.1, 0.3, t, 300);
+  }
+
+  // ── PÉRDIDA DE VIDA ───────────────────────────────────────
+  function loseLife() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.02;
+    // Corazón rompiéndose: golpe + descenso profundo
+    osc(200, 'sawtooth', t, 0.08, 0.6, 0.005, 0.03);
+    osc(140, 'square', t + 0.06, 0.2, 0.65, 0.005, 0.08);
+    const g = ctx.createGain(); g.connect(masterGain);
+    const o = ctx.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(220, t + 0.1);
+    o.frequency.exponentialRampToValueAtTime(40, t + 1.0);
+    g.gain.setValueAtTime(0.4, t + 0.1);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+    o.connect(g); o.start(t + 0.1); o.stop(t + 1.2);
+    // Vibrato de angustia
+    [0, 0.15, 0.3].forEach(dt => noise(0.07, 0.2, t + dt, 250));
+  }
+
+  // ── ÚLTIMA VIDA (peligro crítico) ─────────────────────────
+  function lastLife() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.02;
+    // Pulsos de alarma roja
+    [0, 0.18, 0.36, 0.54, 0.72].forEach(dt => {
+      osc(880, 'square', t + dt, 0.1, 0.15, 0.005, 0.04);
+      osc(440, 'sawtooth', t + dt + 0.05, 0.08, 0.2, 0.005, 0.04);
+    });
+    loseLife();
+  }
+
+  // ── TEMPORIZADOR BAJO ─────────────────────────────────────
+  function timerTick() {
+    if (!initialized) return;
+    const t = ctx.currentTime;
+    osc(880, 'square', t, 0.06, 0.15, 0.003, 0.02);
+  }
+
+  function timerUrgent() {
+    if (!initialized) return;
+    const t = ctx.currentTime;
+    osc(1100, 'square', t, 0.05, 0.2, 0.002, 0.02);
+    osc(880, 'square', t + 0.03, 0.04, 0.15, 0.002, 0.02);
+  }
+
+  // ── TIEMPO AGOTADO ────────────────────────────────────────
+  function timeout() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.05;
+    // Alarma descendente grave
+    [0, 0.22, 0.44, 0.66, 0.88, 1.1].forEach((dt, i) => {
+      const freq = 660 - i * 60;
+      osc(freq, 'sawtooth', t + dt, 0.2, 0.4, 0.01, 0.06);
+      noise(0.05, 0.15, t + dt, 300);
+    });
+    // Silencio profundo final
+    osc(55, 'sine', t + 1.3, 0.8, 0.35, 0.05, 0.4);
+  }
+
+  // ── SIN VIDAS (game over) ─────────────────────────────────
+  function gameOver() {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.05;
+    // Marcha fúnebre electrónica
+    const funeral = [196, 185, 174, 155, 146, 130];
+    funeral.forEach((f, i) => {
+      osc(f, 'sawtooth', t + i * 0.22, 0.2, 0.4, 0.02, 0.08);
+      osc(f / 2, 'sine', t + i * 0.22, 0.22, 0.35, 0.02, 0.1);
+    });
+    noise(0.6, 0.15, t + 0.5, 200);
+    // Reverberación grave final
+    osc(65, 'sine', t + 1.4, 1.2, 0.4, 0.1, 0.6);
+    osc(55, 'sine', t + 1.6, 1.0, 0.35, 0.1, 0.6);
+  }
+
+  // ── VICTORIA / COMPLETADO ─────────────────────────────────
+  function victory(stars) {
+    if (!initialized) return;
+    const t = ctx.currentTime + 0.05;
+    if (stars >= 3) {
+      // 3 estrellas: fanfarria épica de campeón
+      const arp = [523, 659, 784, 1046, 1318, 1568, 2093];
+      arp.forEach((f, i) => osc(f, 'triangle', t + i * 0.08, 0.3, 0.45, 0.01, 0.1));
+      chord([523, 659, 784, 1046], 'triangle', t + 0.6, 1.5, 0.6);
+      chord([1046, 1318, 1568, 2093], 'sine', t + 0.8, 1.2, 0.5);
+      noise(0.15, 0.4, t + 0.55, 6000);
+      [1.0, 1.1, 1.2].forEach(dt => noise(0.08, 0.3, t + dt, 8000));
+      // Shimmer final glorioso
+      [2093, 2637, 3136].forEach((f, i) => osc(f, 'sine', t + 1.2 + i * 0.08, 0.5, 0.3, 0.02, 0.2));
+    } else if (stars >= 2) {
+      // 2 estrellas: melodía de buen trabajo
+      const med = [523, 587, 659, 784, 880];
+      med.forEach((f, i) => osc(f, 'triangle', t + i * 0.1, 0.25, 0.38, 0.01, 0.08));
+      chord([523, 659, 784], 'sine', t + 0.55, 1.0, 0.5);
+      noise(0.1, 0.25, t + 0.5, 4000);
+    } else {
+      // 1 estrella o menos: resultado neutro positivo mínimo
+      const min2 = [523, 587, 523];
+      min2.forEach((f, i) => osc(f, 'triangle', t + i * 0.12, 0.22, 0.28, 0.01, 0.08));
+    }
+  }
+
+  // ── NUEVO ÍTEM (aparición) ────────────────────────────────
+  function newItem() {
+    if (!initialized) return;
+    const t = ctx.currentTime;
+    osc(880, 'sine', t, 0.05, 0.12, 0.005, 0.04);
+  }
+
+  // ── SELECCIÓN DE NIVEL ────────────────────────────────────
+  function selectLevel() {
+    if (!initialized) return;
+    const t = ctx.currentTime;
+    osc(523, 'sine', t, 0.08, 0.25, 0.005, 0.06);
+    osc(659, 'sine', t + 0.06, 0.08, 0.2, 0.005, 0.06);
+  }
+
+  // ── MÚSICA AMBIENT DE FONDO ───────────────────────────────
+  function startBgMusic(level) {
+    stopBgMusic();
+    if (!initialized || muted) return;
+    bgGain = ctx.createGain();
+    bgGain.gain.value = 0;
+    bgGain.connect(masterGain);
+
+    const configs = {
+      easy:   { freq: 110, type: 'sine',     targetGain: 0.06 },
+      medium: { freq: 82,  type: 'triangle', targetGain: 0.08 },
+      hard:   { freq: 55,  type: 'sawtooth', targetGain: 0.05 },
+    };
+    const cfg2 = configs[level] || configs.easy;
+
+    bgNode = ctx.createOscillator();
+    bgNode.type = cfg2.type;
+    bgNode.frequency.setValueAtTime(cfg2.freq, ctx.currentTime);
+
+    // Modulación de vibrato para efecto de suspenso
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.frequency.value = level === 'hard' ? 4 : level === 'medium' ? 2.5 : 1.2;
+    lfoGain.gain.value = level === 'hard' ? 3 : level === 'medium' ? 2 : 1;
+    lfo.connect(lfoGain);
+    lfoGain.connect(bgNode.frequency);
+    lfo.start();
+
+    bgNode.connect(bgGain);
+    bgNode.start();
+    bgGain.gain.linearRampToValueAtTime(cfg2.targetGain, ctx.currentTime + 2.0);
+  }
+
+  function stopBgMusic() {
+    if (bgGain) {
+      bgGain.gain.linearRampToValueAtTime(0, (ctx?.currentTime || 0) + 0.5);
+      setTimeout(() => { try { bgNode?.stop(); } catch(e){} }, 600);
+      bgNode = null; bgGain = null;
+    }
+  }
+
+  // ── CONTROL MAESTRO ───────────────────────────────────────
+  function toggleMute() {
+    muted = !muted;
+    if (masterGain) masterGain.gain.value = muted ? 0 : 0.85;
+    return muted;
+  }
+
+  function isInitialized() { return initialized; }
+
+  return {
+    init, resume, toggleMute, isInitialized,
+    levelIntroEasy, levelIntroMedium, levelIntroHard,
+    correct, wrong, comboSound, loseLife, lastLife,
+    timerTick, timerUrgent, timeout, gameOver, victory,
+    newItem, selectLevel, startBgMusic, stopBgMusic,
+  };
+})();
+
+// ======================================================
+// CONTROL DE SONIDO (botón flotante)
+// ======================================================
+let soundMuted = false;
+
+function toggleSound() {
+  SFX.init();
+  soundMuted = SFX.toggleMute();
+  const btn = document.getElementById('sound-toggle');
+  btn.textContent = soundMuted ? '🔇' : '🔊';
+  btn.classList.toggle('muted', soundMuted);
+}
+
+// Activar audio en primer toque del usuario
+function initAudioOnInteraction() {
+  if (SFX.isInitialized()) return;
+  SFX.init();
+  const notice = document.getElementById('audio-notice');
+  notice.classList.remove('show');
+}
+
+document.addEventListener('click', initAudioOnInteraction, { once: true });
+document.addEventListener('touchstart', initAudioOnInteraction, { once: true });
+
+// Mostrar aviso de audio al cargar
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const notice = document.getElementById('audio-notice');
+    notice.classList.add('show');
+    setTimeout(() => notice.classList.remove('show'), 4000);
+  }, 800);
+});
+</script>
+
+
+<!-- LOGO SENA ESQUINA INFERIOR DERECHA -->
+<div class="sena-corner" title="Servicio Nacional de Aprendizaje – SENA">
+  <img class="sena-corner-img" src="data:image/png;base64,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" alt="Logo SENA" />
+  <span class="sena-corner-label">SENA</span>
+</div>
+</body>
+</html>
